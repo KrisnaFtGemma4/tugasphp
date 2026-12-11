@@ -1,83 +1,169 @@
-# Perpustakaan Sekolah Digital
+# 📚 Perpustakaan Sekolah Digital
 
-Website perpustakaan sekolah berbasis PHP Native + MySQL.
-Dibuat untuk project ujian praktik SMK (bukan aplikasi komersial).
+Website perpustakaan sekolah berbasis **PHP Native** dan **MySQL** yang dikembangkan sebagai proyek ujian praktik SMK.
 
-## Teknologi
-- HTML, CSS, JavaScript
-- PHP Native (tanpa framework)
-- MySQL
+Aplikasi ini dirancang untuk membantu pengelolaan katalog buku, akun siswa, serta proses peminjaman dan pengembalian buku secara digital.
 
-## Struktur Folder
+> **Status:** Proyek pendidikan, bukan aplikasi komersial.
 
-```
+## 🛠️ Teknologi
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** PHP Native (tanpa framework)
+- **Database:** MySQL
+- **Database Connection:** PDO dengan Prepared Statements
+
+## 📁 Struktur Folder
+
+```text
 perpustakaan-digital/
-├── admin/                  # Halaman khusus admin
+├── admin/
 │   ├── login.php
 │   ├── dashboard.php
-│   ├── books.php           # Tambah, edit, hapus buku
-│   ├── users.php           # Lihat akun siswa, ban/unban, hapus akun
-│   └── borrowings.php      # Proses peminjaman & pengembalian
+│   ├── books.php
+│   ├── users.php
+│   └── borrowings.php
+│
 ├── assets/
 │   ├── css/
-│   │   └── style.css       # Seluruh style (identitas visual sendiri)
+│   │   └── style.css
 │   ├── js/
-│   │   └── script.js       # Interaksi ringan (filter, konfirmasi, dll.)
+│   │   └── script.js
 │   └── img/
-│       └── covers/         # Gambar sampul buku
+│       └── covers/
+│
 ├── config/
-│   └── database.php        # Koneksi MySQL (PDO + prepared statement)
+│   └── database.php
+│
 ├── database/
-│   └── perpustakaan.sql    # Skema + data contoh
+│   └── perpustakaan.sql
+│
 ├── includes/
-│   ├── header.php          # Navbar & header (dipakai bersama)
-│   ├── footer.php          # Footer (dipakai bersama)
-│   ├── auth.php            # Helper session & pengecekan login
-│   └── icon.php            # Ikon SVG lokal bergaya Lucide
-├── index.php               # Beranda + hero + katalog
-├── katalog.php             # Daftar buku + pencarian + filter kategori
-├── detail.php              # Detail buku & stok
-├── login.php               # Login siswa
-├── register.php            # Registrasi siswa
-├── pinjam.php              # Proses pengajuan peminjaman
-├── status.php              # Status peminjaman siswa
-└── logout.php              # Keluar (siswa & admin)
+│   ├── header.php
+│   ├── footer.php
+│   ├── auth.php
+│   └── icon.php
+│
+├── index.php
+├── katalog.php
+├── detail.php
+├── login.php
+├── register.php
+├── pinjam.php
+├── status.php
+└── logout.php
 ```
 
-## Kelola Akun Siswa (admin/users.php)
-- Melihat daftar akun siswa: nama, email, kelas, status, tanggal daftar.
-- **Ban / Buka Ban** → kolom `users.is_banned`; akun yang diblokir ditolak saat login.
-- **Hapus akun** → riwayat peminjaman siswa ikut dihapus dan stok buku yang masih dipinjam dikembalikan (proses dalam satu transaksi).
+### Keterangan Direktori
 
-## Tahap Pengerjaan
-1. ✅ Rancangan struktur folder
-2. ✅ Rancang database & relasi (`database/perpustakaan.sql`)
-3. ✅ Buat halaman frontend (HTML + CSS + JS)
-4. ✅ Implementasi autentikasi (siswa & admin)
-5. ✅ Implementasi katalog & pencarian
-6. ✅ Implementasi peminjaman & pengembalian
-7. ✅ Hubungkan seluruh fitur ke database
-8. ✅ Pengujian & perbaikan
+| Direktori / File | Fungsi |
+|---|---|
+| `admin/` | Halaman dan fitur pengelolaan khusus admin. |
+| `assets/css/` | File stylesheet aplikasi. |
+| `assets/js/` | Script JavaScript untuk interaksi antarmuka. |
+| `assets/img/covers/` | Penyimpanan gambar sampul buku. |
+| `config/` | Konfigurasi koneksi database. |
+| `database/` | Skema database dan data contoh. |
+| `includes/` | Komponen dan helper PHP yang digunakan bersama. |
+| `index.php` | Halaman utama aplikasi. |
+| `katalog.php` | Katalog buku, pencarian, dan filter kategori. |
+| `detail.php` | Informasi detail buku dan ketersediaan stok. |
+| `login.php` | Halaman login siswa. |
+| `register.php` | Registrasi akun siswa. |
+| `pinjam.php` | Proses pengajuan peminjaman buku. |
+| `status.php` | Informasi status peminjaman siswa. |
+| `logout.php` | Proses logout pengguna. |
 
-## Hasil Pengujian (6 Des 2026)
-- ✅ 16 file PHP lolos `php -l` (0 error)
-- ✅ Database berhasil diimport: 6 kategori, 3 user, 10 buku, 3 peminjaman
-- ✅ Beranda, katalog, pencarian `?q=`, filter `?kategori=`, dan detail buku berfungsi
-- ✅ `detail.php?id=999` menghasilkan 404; `status.php` tanpa login dialihkan ke `login.php`
-- ✅ Registrasi siswa + login (password tersimpan sebagai hash bcrypt)
-- ✅ Pengajuan pinjam → setujui admin (stok −1) → proses kembali (stok +1, tanggal kembali terisi)
-- ✅ Tambah, ubah, hapus buku oleh admin; buku dengan riwayat peminjaman tidak bisa dihapus
-- ✅ Tampilan lolos pengecekan browser: tanpa error konsol, tanpa request gagal
+## ✨ Fitur Utama
 
-> Catatan: folder yang dijalankan XAMPP ada di `C:\xampp\htdocs\perpustakaan-digital`.
-> Jika mengubah kode di `D:\perpustakaan-digital`, salin ulang ke folder htdocs.
+### 👨‍🎓 Siswa
+- Registrasi dan login akun.
+- Melihat katalog buku.
+- Mencari buku berdasarkan kata kunci.
+- Memfilter buku berdasarkan kategori.
+- Melihat detail dan ketersediaan stok buku.
+- Mengajukan peminjaman buku.
+- Memantau status peminjaman.
 
-## Catatan Keamanan
-- Semua query database menggunakan **prepared statements** (PDO).
-- Password disimpan dengan **password_hash()** dan dicek dengan **password_verify()**.
+### 🔐 Administrator
+- Dashboard pengelolaan perpustakaan.
+- Menambah, mengedit, dan menghapus data buku.
+- Melihat daftar akun siswa.
+- Melakukan pemblokiran dan membuka blokir akun.
+- Menghapus akun siswa.
+- Memproses peminjaman dan pengembalian buku.
 
-## Cara Menjalankan (XAMPP)
-1. Letakkan folder `perpustakaan-digital` di `C:\xampp\htdocs\`.
-2. Jalankan Apache & MySQL di XAMPP Control Panel.
-3. Buat database `perpustakaan` lalu import `database/perpustakaan.sql`.
-4. Buka di browser: `http://localhost/perpustakaan-digital/`.
+### 👥 Pengelolaan Akun Siswa
+
+Fitur pengelolaan akun tersedia melalui `admin/users.php`.
+
+- Menampilkan nama, email, kelas, status akun, dan tanggal pendaftaran.
+- **Ban / Unban:** Mengatur status pemblokiran akun melalui kolom `users.is_banned`.
+- **Hapus akun:** Menghapus akun beserta riwayat peminjamannya. Stok buku yang masih dipinjam dikembalikan melalui proses transaksi database.
+
+## 🔒 Keamanan
+
+Beberapa mekanisme keamanan yang diterapkan:
+
+- **PDO Prepared Statements:** Digunakan untuk menjalankan query database dan membantu mencegah SQL Injection.
+- **Password Hashing:** Password pengguna disimpan menggunakan `password_hash()`.
+- **Password Verification:** Autentikasi password menggunakan `password_verify()`.
+
+## 🚀 Cara Menjalankan
+
+Aplikasi dapat dijalankan secara lokal menggunakan **XAMPP**.
+
+### 1. Persiapan
+
+Pastikan perangkat sudah memiliki:
+- XAMPP.
+- Browser.
+- Source code proyek.
+
+### 2. Salin Folder Proyek
+
+Letakkan folder `perpustakaan-digital` ke direktori:
+
+```text
+C:\xampp\htdocs\
+```
+
+### 3. Jalankan Server
+
+Buka XAMPP Control Panel, kemudian aktifkan:
+
+- Apache
+- MySQL
+
+### 4. Import Database
+
+1. Buka phpMyAdmin melalui `http://localhost/phpmyadmin`.
+2. Buat database dengan nama `perpustakaan`.
+3. Pilih database tersebut.
+4. Import file `database/perpustakaan.sql`.
+
+### 5. Konfigurasi Database
+
+Periksa konfigurasi koneksi database pada:
+
+```text
+config/database.php
+```
+
+Sesuaikan host, nama database, username, dan password dengan konfigurasi MySQL lokal.
+
+### 6. Jalankan Aplikasi
+
+Buka browser dan akses:
+
+```text
+http://localhost/perpustakaan-digital/
+```
+
+Aplikasi siap digunakan.
+
+---
+
+## 📝 Catatan
+
+Proyek ini dikembangkan untuk memenuhi kebutuhan ujian praktik SMK dan menjadi sarana pembelajaran pengembangan aplikasi web menggunakan PHP Native dan MySQL.
