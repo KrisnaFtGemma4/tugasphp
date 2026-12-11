@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f5c50"/>
+      <stop offset="1" stop-color="#4b9c8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="560" fill="url(#g)"/>
+  <circle cx="330" cy="100" r="130" fill="#ffffff" opacity="0.08"/>
+  <rect x="0" y="0" width="16" height="560" fill="#000000" opacity="0.16"/>
+  <text x="40" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="19" letter-spacing="2" fill="#ffffff" opacity="0.85">PERPUSTAKAAN SEKOLAH</text>
+  <rect x="40" y="220" width="70" height="6" rx="3" fill="#ffffff" opacity="0.85"/>
+  <text x="40" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="bold" fill="#ffffff">Buku</text>
+  <text x="40" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="bold" fill="#ffffff">Perpustakaan</text>
+  <text x="40" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#ffffff" opacity="0.9">Koleksi Sekolah</text>
+</svg>

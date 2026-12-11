@@ -1,0 +1,20 @@
+# Abaikan: upload admin, cache, OS/editor, config lokal
+
+# upload admin
+assets/img/covers/buku-*.*
+
+# cache & log
+.php-cs-fixer.cache
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# config lokal
+config/database.local.php
+.env
